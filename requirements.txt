@@ -1,18 +1,29 @@
-# AI-Based Manufacturing Efficiency Classification — dependencies
-# Python 3.15 (venv at ./venv).  Install:  pip install -r requirements.txt
-# Note: XGBoost additionally needs the OpenMP runtime:  brew install libomp
+# AI-Based Manufacturing Efficiency Classification — pinned dependencies
+#
+# EXACT pins = the environment the model bundle (models/model_bundle.joblib)
+# was trained and pickled with. scikit-learn pickles are NOT compatible across
+# minor versions: a bundle pickled with 1.9.1 fails to load on 1.10.0 with
+#   TypeError: sklearn.tree._tree.Tree.__cinit__
+# (Streamlit Cloud hit exactly this when requirements said "scikit-learn>=1.5").
+# Do NOT loosen the scikit-learn / numpy / xgboost / joblib pins.
+# All binary packages ship cp314 + cp315 wheels (Python 3.14/3.15).
+# On macOS, XGBoost additionally needs the OpenMP runtime: brew install libomp
 
-pandas>=2.2
-numpy>=2.0
-scikit-learn>=1.5
-xgboost>=2.1
-shap>=0.46
-joblib>=1.4
+# --- model / data core (pickle-critical) ---
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+joblib==1.6.0
+xgboost==3.4.1
 
-streamlit>=1.40
-plotly>=5.24
+# --- dashboard ---
+streamlit==1.67.0
+plotly==7.1.0
+pyarrow==26.0.1
 
-matplotlib>=3.9
-seaborn>=0.13
-
-markdown>=3.6
+# --- explainability, EDA figures, document build ---
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+markdown==3.11.3
