@@ -1,0 +1,150 @@
+{
+  "class_counts": {
+    "Low": 77825,
+    "Medium": 19189,
+    "High": 2986
+  },
+  "class_share": {
+    "Low": 0.7782,
+    "Medium": 0.1919,
+    "High": 0.0299
+  },
+  "feature_corr_with_error_rate": {
+    "Temperature_C": -0.002,
+    "Vibration_Hz": 0.005,
+    "Power_Consumption_kW": 0.001,
+    "Network_Latency_ms": 0.0,
+    "Packet_Loss_%": -0.002,
+    "Quality_Control_Defect_Rate_%": -0.001,
+    "Production_Speed_units_per_hr": 0.006,
+    "Predictive_Maintenance_Score": 0.005,
+    "Error_Rate_%": 1.0,
+    "Network_Reliability_Score": 0.002,
+    "Energy_Intensity_kW_per_Unit": 0.001,
+    "Error_per_Unit": 0.568,
+    "Output_Validity_Index": -0.093,
+    "Total_Failure_Rate_%": 0.832,
+    "Maintenance_Risk": -0.005
+  },
+  "discovered_label_rule": {
+    "High": "Error_Rate_% <= 2 AND Production_Speed >= 400",
+    "Low": "Error_Rate_% > 5 OR Production_Speed < 200",
+    "Medium": "otherwise",
+    "accuracy_vs_ground_truth": 0.99998,
+    "n_disagreements": 2
+  },
+  "network_quality_counts": {
+    "Poor": 68167,
+    "Fair": 23899,
+    "Good": 7934
+  },
+  "operation_mode_class_share": {
+    "Low": {
+      "Active": 0.777,
+      "Idle": 0.7825,
+      "Maintenance": 0.7782
+    },
+    "Medium": {
+      "Active": 0.1927,
+      "Idle": 0.1891,
+      "Maintenance": 0.1922
+    },
+    "High": {
+      "Active": 0.0303,
+      "Idle": 0.0284,
+      "Maintenance": 0.0295
+    }
+  },
+  "hourly_high_share": {
+    "0": 0.0324,
+    "1": 0.029,
+    "2": 0.0357,
+    "3": 0.031,
+    "4": 0.0262,
+    "5": 0.0331,
+    "6": 0.0302,
+    "7": 0.0293,
+    "8": 0.035,
+    "9": 0.0326,
+    "10": 0.0297,
+    "11": 0.0321,
+    "12": 0.0251,
+    "13": 0.0273,
+    "14": 0.0312,
+    "15": 0.0285,
+    "16": 0.0237,
+    "17": 0.0312,
+    "18": 0.0263,
+    "19": 0.0316,
+    "20": 0.0295,
+    "21": 0.0275,
+    "22": 0.0275,
+    "23": 0.0307
+  },
+  "machine_high_share_min": 0.023183925811437404,
+  "machine_high_share_max": 0.03679435483870968,
+  "n_rows": 100000,
+  "n_machines": 50,
+  "n_days": 69,
+  "time_start": "2025-01-01 00:00:00",
+  "time_end": "2025-03-10 10:39:00",
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "engineered_rolling_nan_rows": 250,
+  "numeric_describe": {
+    "Temperature_C": {
+      "mean": 60.041,
+      "std": 17.323,
+      "min": 30.0,
+      "max": 89.999
+    },
+    "Vibration_Hz": {
+      "mean": 2.55,
+      "std": 1.414,
+      "min": 0.1,
+      "max": 5.0
+    },
+    "Power_Consumption_kW": {
+      "mean": 5.746,
+      "std": 2.451,
+      "min": 1.5,
+      "max": 10.0
+    },
+    "Network_Latency_ms": {
+      "mean": 25.556,
+      "std": 14.121,
+      "min": 1.0,
+      "max": 50.0
+    },
+    "Packet_Loss_%": {
+      "mean": 2.493,
+      "std": 1.443,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "Quality_Control_Defect_Rate_%": {
+      "mean": 5.009,
+      "std": 2.884,
+      "min": 0.0,
+      "max": 10.0
+    },
+    "Production_Speed_units_per_hr": {
+      "mean": 275.916,
+      "std": 130.097,
+      "min": 50.0,
+      "max": 499.997
+    },
+    "Predictive_Maintenance_Score": {
+      "mean": 0.499,
+      "std": 0.289,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Error_Rate_%": {
+      "mean": 7.504,
+      "std": 4.336,
+      "min": 0.0,
+      "max": 15.0
+    }
+  }
+}

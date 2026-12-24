@@ -1,0 +1,183 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Executive Summary</title><style>
+@page { size: A4; margin: 20mm 16mm; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #23272b;
+       line-height: 1.5; margin: 0; }
+h1 { font-size: 21pt; color: #123f6b; border-bottom: 2.5px solid #123f6b;
+     padding-bottom: 6px; margin: 0 0 4px 0; }
+h2 { font-size: 14pt; color: #123f6b; margin-top: 22px; border-bottom: 1px solid #cdd7e0;
+     padding-bottom: 3px; }
+h3 { font-size: 11.5pt; color: #2c3e50; margin-top: 16px; }
+h4 { font-size: 10.5pt; color: #2c3e50; margin-top: 12px; }
+/* LibreOffice forces its own fonts on h1-h4, so the PDF path rewrites headings
+   to these styled paragraphs (identical look in a browser). */
+p.h1 { font-family: Helvetica, Arial, sans-serif; font-size: 21pt; font-weight: bold;
+       color: #123f6b; margin: 0 0 4px 0;
+       border-bottom: 2.5px solid #123f6b; padding-bottom: 6px; }
+p.h2 { font-family: Helvetica, Arial, sans-serif; font-size: 14pt; font-weight: bold;
+       color: #123f6b; margin: 22px 0 2px 0;
+       border-bottom: 1px solid #cdd7e0; padding-bottom: 3px; }
+p.h3 { font-family: Helvetica, Arial, sans-serif; font-size: 11.5pt; font-weight: bold;
+       color: #2c3e50; margin: 16px 0 3px 0; }
+p.h4 { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; font-weight: bold;
+       color: #2c3e50; margin: 12px 0 2px 0; }
+hr { border: none; border-top: 1px solid #cdd7e0; margin: 4px 0 8px 0; }
+p  { text-align: justify; margin: 7px 0; }
+ul, ol { margin: 6px 0 6px 18px; }
+li { margin: 3px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 9.5pt; }
+th { background: #e8eff6; color: #123f6b; font-weight: bold; }
+td, th { border: 1px solid #9fb3c4 !important; padding: 5px 7px; text-align: left;
+         vertical-align: top; }
+tr:nth-child(even) td { background: #f7fafc; }
+.kpi { background: #eef4fa; border-left: 4px solid #123f6b; padding: 8px 12px;
+       margin: 10px 0; }
+.note { background: #fff8e6; border-left: 4px solid #e0a800; padding: 8px 12px;
+        margin: 10px 0; }
+.caption { font-size: 9pt; color: #5a6672; font-style: italic; text-align: center;
+           margin: 4px 0 14px 0; }
+img { max-width: 100%; }
+.sub { color: #5a6672; font-size: 11pt; margin-top: 2px; }
+.meta { font-size: 9pt; color: #5a6672; border-top: 1px solid #cdd7e0;
+        padding-top: 8px; margin-top: 18px; }
+.abstract { background: #f4f7fa; border: 1px solid #cdd7e0; padding: 10px 14px;
+            margin: 14px 0; font-size: 10pt; }
+.toc { background: #f8fafc; border: 1px solid #dde5ec; padding: 10px 16px;
+       margin: 14px 0; font-size: 10pt; }
+.toc li { margin: 2px 0; }
+code { background: #f2f4f6; padding: 1px 4px; font-size: 9.5pt; }
+</style></head><body><h1>Executive Summary — AI-Based Manufacturing Efficiency Classification</h1>
+<h2>Real-time efficiency intelligence for 6G-connected smart factories</h2>
+<p class="sub">Prepared for government and institutional stakeholders · Technical project deliverable</p>
+
+<div class="kpi">
+<p><strong>At a glance</strong> — A working AI system that reads live factory telemetry
+(100,000 records, 50 machines, 69 days of production)
+and instantly reports whether each manufacturing process is running at
+<strong>High</strong>, <strong>Medium</strong> or <strong>Low</strong> efficiency — with a confidence score and a plain-language
+reason for every answer. Best model accuracy: <strong>0.9998</strong>
+(macro-F1 <strong>0.9990</strong>), delivered as a live Streamlit dashboard that runs on
+a laptop with no data-centre investment.</p>
+</div>
+<h3>The problem we were asked to solve</h3>
+<p>Factories already collect vast amounts of data — temperature, vibration, power,
+production speed, defect and error rates, plus 6G network latency and packet loss. But
+conventional dashboards only show what <em>happened</em>. Three consequences follow:
+efficiency degradation is detected late, engineers must interpret dozens of metrics by
+hand, and corrective action arrives after output has already been lost. In fast-moving
+production lines, delay directly converts into waste.</p>
+<h3>What we built</h3>
+<p>A complete, end-to-end AI pipeline that converts raw telemetry into an immediate,
+auditable efficiency judgement:</p>
+<ol>
+<li><strong>Data pipeline</strong> — time-ordered ingestion of 100,000 records with automatic
+   handling of categoricals, scaling and a strict <em>time-based</em> train/test split, so the
+   reported performance reflects how the system would behave in production.</li>
+<li><strong>Feature engineering</strong> — 35 features across four families: sensor-stability
+   indicators (rolling deviation from each machine's own baseline), energy-efficiency
+   ratios (units produced per kW), error-to-output ratios, and a 0–100 6G network
+   reliability score.</li>
+<li><strong>Three compared models</strong> — a transparent Logistic Regression baseline, Random Forest
+   and XGBoost, evaluated on accuracy, macro-F1, cross-validation stability and
+   interpretability.</li>
+</ol>
+<h3>Key results</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr>
+<th>Model</th>
+<th>Test accuracy</th>
+<th>Macro-F1</th>
+<th>5-fold CV stability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic Regression (baseline)</td>
+<td>0.9374</td>
+<td>0.8719</td>
+<td>0.9368 ± 0.0023</td>
+</tr>
+<tr>
+<td><strong>Random Forest (selected)</strong></td>
+<td><strong>0.9998</strong></td>
+<td><strong>0.999</strong></td>
+<td><strong>0.9997 ± 0.0002</strong></td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>0.9975</td>
+<td>0.9968</td>
+<td>0.9985 ± 0.0005</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The selected model correctly classifies the current efficiency state in
+  <strong>0.9998 of held-out cases</strong>, evaluated on the most recent 20 % of the
+  timeline — never having seen that period during training.</li>
+<li>Performance is <strong>stable</strong>: variation across five cross-validation folds is only
+  ±0.0002 macro-F1, and the rare <em>High-efficiency</em> class is detected with
+  0.995 recall despite representing only 3.0 % of records.</li>
+<li>The model <strong>beats the transparent baseline by +0.127 macro-F1</strong> while
+  remaining fully explainable — accuracy was not bought at the cost of trust.</li>
+<li><strong>What drives efficiency:</strong> error rate and production speed dominate — removing
+  Error Rate % alone drops macro-F1 by 0.553 points under permutation testing —
+  with quality-and-error features contributing 0.3360 and production features
+  0.1782 of total importance; sensor, network, mode and time features add
+  the supporting context that makes each individual prediction reliable.</li>
+</ul>
+<h3>What stakeholders get</h3>
+<p><strong>A live dashboard</strong> (<code>streamlit run app/app.py</code>) with four modules:</p>
+<ul>
+<li><strong>Efficiency Prediction Dashboard</strong> — real-time classification with a confidence gauge,
+  class probabilities and the feature contributions behind the call.</li>
+<li><strong>Machine-Level Insights</strong> — per-machine efficiency trends and historical
+  classification patterns across all 50 machines.</li>
+<li><strong>Operational Monitoring</strong> — efficiency by operation mode and a network-versus-sensor
+  impact comparison for connectivity incidents.</li>
+</ul>
+<p>Global filters (network quality, machine, time window, operation mode) and
+metric-sensitivity sliders let non-specialist staff explore "what-if" scenarios without
+touching code.</p>
+<h3>Why this matters for policy and industry</h3>
+<ul>
+<li><strong>Economic:</strong> earlier detection of efficiency loss means less scrap, less unplanned
+  downtime and better asset utilisation — the core metrics of industrial competitiveness.</li>
+<li><strong>Fiscal:</strong> the entire system trains in <strong>10 seconds</strong> on a laptop CPU. No
+  GPU, no cloud spend, no data-centre procurement — deployable by SMEs and regional
+  programmes alike.</li>
+<li><strong>Auditability:</strong> every prediction carries its own explanation. AI decisions in
+  production environments can be inspected and challenged by engineers and regulators,
+  not taken on faith — a prerequisite for trustworthy automation.</li>
+<li><strong>Capability building:</strong> a standardised telemetry schema (sensors + production +
+  network in one time-synchronised record) proved sufficient; adopting that schema is a
+  low-cost, high-leverage infrastructure decision for industrial digitalisation programmes.</li>
+<li><strong>Foundation for autonomy:</strong> classification with confidence is the enabling layer for
+  self-reacting factories — a control system can act on High-confidence Low-efficiency
+  alerts immediately and escalate uncertain ones to a human.</li>
+</ul>
+<h3>Recommendations</h3>
+<ol>
+<li><strong>Act now on the two decisive metrics</strong> — error rate and output speed carry the
+   dominant signal; guarantee their sampling freshness first.</li>
+<li><strong>Gate automated actions on confidence</strong> — act automatically above the confidence
+   threshold, escalate to an operator below it.</li>
+<li><strong>Re-train monthly</strong> and monitor macro-F1 on newly labelled data to guard against
+   process drift.</li>
+<li><strong>Standardise time-synchronised telemetry</strong> across sensor, production and network
+   systems as part of smart-factory funding conditions.</li>
+<li><strong>Fund the next phase</strong>: streaming integration (live data feed), operator-confirmed
+   labels to widen the model's causal learning, and probability calibration for
+   safety-critical thresholds.</li>
+</ol>
+<div class="note">
+<p><strong>Bottom line.</strong> The project demonstrates that real-time, interpretable efficiency
+classification is achievable today with modest compute. The delivered system answers the
+question factory teams actually need answered — <em>what is the efficiency state of this
+process right now?</em> — instantly, with a confidence level and a reason attached,
+turning retrospective dashboards into forward-looking operational control.</p>
+</div>
+<div class="meta">
+<p>Full technical detail: <code>paper/research_paper.md</code> · Live application: <code>app/app.py</code> ·
+Model and metrics: <code>models/</code>, <code>reports/</code> · Reproducible pipeline: <code>scripts/</code></p>
+</div></body></html>

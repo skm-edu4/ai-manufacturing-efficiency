@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+path/to/          # stray literal-path venv (accidental, 690 MB)
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local temp build artefacts
+*.print.html
+*.print.pdf
