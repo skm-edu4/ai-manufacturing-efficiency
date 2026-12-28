@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Based Manufacturing Efficiency Classification</title><style>
+:root{--ink:#1a2b3c;--muted:#5d6d7e;--line:#e3e8ee;--brand:#1f4e79;--bg:#f7f9fb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:940px;margin:0 auto;padding:36px 22px 80px;background:#fff;
+ min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.05);}
+.topbar{background:var(--brand);color:#fff;padding:14px 22px;font-size:14px;}
+.topbar a{color:#cfe3f7;margin-right:18px;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+h1{font-size:30px;line-height:1.25;margin:10px 0 6px;color:var(--ink)}
+h2{font-size:23px;margin:38px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--brand);
+ color:var(--brand)}
+h3{font-size:19px;margin:26px 0 9px;color:#2c5f8a}
+h4{font-size:16px;margin:20px 0 8px;color:#3a3a3a}
+p{margin:11px 0}
+a{color:var(--brand)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;
+ display:block;overflow-x:auto}
+th{background:var(--brand);color:#fff;text-align:left;padding:9px 11px;
+ font-weight:600;border:1px solid var(--brand)}
+td{padding:8px 11px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#eef3f8}
+code{background:#f1f4f8;padding:1.5px 5px;border-radius:4px;
+ font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#a03030}
+pre{background:#1a2b3c;color:#e8eef4;padding:15px 17px;border-radius:8px;
+ overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{background:none;color:inherit;padding:0}
+blockquote{margin:16px 0;padding:11px 18px;border-left:5px solid var(--brand);
+ background:#f4f6f9;color:#2c3e50;border-radius:0 7px 7px 0}
+img{max-width:100%;height:auto;display:block;margin:22px auto 6px;border-radius:7px;
+ border:1px solid var(--line)}
+em{color:#444}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+ul,ol{padding-left:26px}li{margin:5px 0}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);
+ border-radius:9px;padding:18px 22px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:13px;margin:20px 0}
+.kpi{background:#f7f9fb;border:1px solid var(--line);border-top:4px solid var(--brand);
+ border-radius:8px;padding:13px 15px}
+.kpi .v{font-size:25px;font-weight:700;color:var(--ink);line-height:1.15}
+.kpi .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);
+ font-size:13.5px;color:var(--muted)}
+</style></head><body>
+<div class="topbar"><b>AI-Based Manufacturing Efficiency Classification</b>
+&nbsp;·&nbsp; <a href="index.html">Home</a>
+<a href="paper/research_paper.html">Research Paper</a>
+<a href="executive_summary/executive_summary.html">Executive Summary</a></div>
+<div class="wrap">
+
+<h1>AI-Based Manufacturing Efficiency Classification Using Sensor, Production,
+and 6G Network Data</h1>
+<p><b>Case organisation:</b> Thales Group (smart-factory IIoT dataset) &nbsp;·&nbsp;
+<b>Dataset:</b> 100,000 records × 15 source fields, 50 machines, 69 days,
+3 operation modes &nbsp;·&nbsp;
+<b>Split:</b> time-ordered 80/20 at 2025-02-25 13:19:12</p>
+
+<div class="kpis">
+<div class="kpi"><div class="l">Best accuracy</div><div class="v">99.98%</div></div>
+<div class="kpi"><div class="l">Best macro-F1</div><div class="v">99.90%</div></div>
+<div class="kpi"><div class="l">5-fold CV</div><div class="v">99.97% ±0.02</div></div>
+<div class="kpi"><div class="l">Test errors</div><div class="v">4 / 20,000</div></div>
+<div class="kpi"><div class="l">Engineered features</div><div class="v">35</div></div>
+<div class="kpi"><div class="l">Machines monitored</div><div class="v">50</div></div>
+</div>
+
+<div class="card"><h3 style="margin-top:0">🚀 Live dashboard</h3>
+<p>Four interactive modules — real-time efficiency prediction with confidence
+and SHAP drivers, machine-level insights, an explainability panel and an
+operational monitoring view — with filters for network quality, machine,
+time window and operation mode, plus metric-sensitivity sliders.</p>
+<p><a href="https://ai-manufacturing-efficiency-jcsct2p85vskbht4jzzteg.streamlit.app/" target="_blank" rel="noopener" style="display:inline-block;background:#1f4e79;color:#fff;padding:11px 22px;border-radius:7px;text-decoration:none;font-weight:600">Open the Streamlit dashboard →</a></p></div>
+
+<h2>What this project contains</h2>
+<div class="card"><h3 style="margin-top:0"><a href="paper/research_paper.html">📄 Research Paper</a>
+&nbsp;<a href="paper/research_paper.pdf" style="font-size:14px">(PDF)</a></h3>
+<p>22 pages: EDA, leakage-free evaluation design, three-model comparison,
+SHAP/grouped explainability, discovered label rule, limitations and future
+work. 16 figures.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="executive_summary/executive_summary.html">📋 Executive Summary</a>
+&nbsp;<a href="executive_summary/executive_summary.pdf" style="font-size:14px">(PDF)</a></h3>
+<p>3-page plain-language briefing for government and industry stakeholders:
+what the system does, what it achieved, and what should happen next.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="https://github.com/skm-edu4/ai-manufacturing-efficiency">💾 Source code</a></h3>
+<p>Full reproducible pipeline (<code>scripts/00…08</code>), trained model
+bundles, exactly-pinned requirements and two green smoke-test suites.</p></div>
+
+<div class="card"><h3 style="margin-top:0">🔎 Headline finding</h3>
+<p><b>Efficiency is governed by quality and output — not connectivity.</b>
+Random Forest beats the Logistic Regression baseline by +6.2 accuracy points
+and +12.7 macro-F1 points, with the most stable cross-validation of the three
+models (99.974% ± 0.024%) and only <b>4 errors in 20,000</b> time-ordered test
+rows. SHAP attributes <b>33.6%</b> of prediction power to quality &amp; error
+features and <b>17.8%</b> to production features, while 6G network metrics
+contribute &lt;0.1% on their own — the network reliability score instead
+anchors the dashboard's monitoring and filtering. A deterministic rule
+(<code>Error_Rate ≤ 2 AND Speed ≥ 400 → High</code>) was discovered to
+reproduce 99.998% of the labels, an honest validity limitation documented in
+the paper.</p></div>
+
+<h2>Methodology at a glance</h2>
+<p>Raw telemetry is turned into <b>35 features in four families</b> — sensor
+stability (trailing-30 rolling mean/std/z-score), energy-efficiency ratios,
+error-to-output ratios and a 0–100 network reliability score — then evaluated
+with a <b>time-ordered 80/20 split</b> to prevent leakage, <b>macro-F1</b> as
+the primary metric (High class is only 2.99% of rows) and class weights for the
+imbalance. Three models are compared under identical conditions — Logistic
+Regression (multinomial baseline), XGBoost and Random Forest — using accuracy,
+macro-F1, 5-fold CV stability, ROC-AUC and log-loss, with explainability from
+SHAP, permutation importance, Gini/gain and logistic coefficients.</p>
+
+<h2>Model comparison</h2>
+<table>
+<tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>5-fold CV</th><th>ROC-AUC</th><th>Log-loss</th></tr>
+<tr><td>Logistic Regression (baseline)</td><td>93.74%</td><td>87.19%</td><td>93.68% ± 0.23%</td><td>0.99136</td><td>0.1440</td></tr>
+<tr><td>XGBoost</td><td>99.75%</td><td>99.68%</td><td>99.85% ± 0.05%</td><td>0.99999</td><td>0.0053</td></tr>
+<tr><td><b>Random Forest ← selected</b></td><td><b>99.98%</b></td><td><b>99.90%</b></td><td><b>99.974% ± 0.024%</b></td><td><b>1.00000</b></td><td>0.0081</td></tr>
+</table>
+
+<h2>Dashboard modules</h2>
+<ul>
+<li><b>① Efficiency Prediction Dashboard</b> — live sliders → class, confidence gauge, probabilities, SHAP drivers, event stream</li>
+<li><b>② Machine-Level Insights</b> — machine selectors, % High trend, machine × day heatmap, class-mix bars, profile table</li>
+<li><b>③ Explainability Panel</b> — switchable importance method, group-by aggregation, per-event plain-language reasons, SHAP beeswarm</li>
+<li><b>④ Operational Monitoring View</b> — efficiency by mode, network-vs-sensor impact, class share by link quality, network × mode heatmap</li>
+</ul>
+<p><b>Filters:</b> network quality · machine selectors · time window ·
+operation mode · sensitivity sliders (error-rate threshold, confidence floor).</p>
+
+<h2>Links</h2>
+<ul>
+<li><b>Repository:</b> <a href="https://github.com/skm-edu4/ai-manufacturing-efficiency">github.com/skm-edu4/ai-manufacturing-efficiency</a></li>
+<li><b>Live dashboard:</b> <a href="https://ai-manufacturing-efficiency-jcsct2p85vskbht4jzzteg.streamlit.app/">ai-manufacturing-efficiency-jcsct2p85vskbht4jzzteg.streamlit.app</a></li>
+<li><b>Project explanation video:</b> <a href="https://youtu.be/7MJKQ5MGg3g">youtu.be/7MJKQ5MGg3g</a></li>
+<li><b>Internship experience video:</b> <a href="https://youtube.com/shorts/2CYnXpKRbak?feature=share">youtube.com/shorts/2CYnXpKRbak</a></li>
+</ul>
+
+<footer>Best model: Random Forest — 99.98% accuracy · 99.90% macro-F1 ·
+99.974% ± 0.024% 5-fold CV · 4 errors in 20,000 time-ordered test rows —
+across 100,000 records from 50 machines over 69 days.
+&nbsp;·&nbsp; Built for the AI in Manufacturing virtual internship.</footer>
+</div></body></html>

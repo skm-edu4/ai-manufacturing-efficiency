@@ -249,7 +249,7 @@ with tabs[0]:
                     step=float((hi - lo) / 100),
                 )
 
-        run = st.button("⚡ Classify now", type="primary", use_container_width=True)
+        run = st.button("⚡ Classify now", type="primary", width="stretch")
 
         if run:
             hist = raw[raw["Machine_ID"] == in_machine].sort_values("datetime")
@@ -305,7 +305,7 @@ with tabs[0]:
                                       "thickness": 0.8, "value": conf * 100},
                     },
                 )).update_layout(height=260, margin=dict(t=40, b=10, l=30, r=30)),
-                use_container_width=True,
+                width="stretch",
             )
 
             st.markdown("#### Class probabilities")
@@ -321,7 +321,7 @@ with tabs[0]:
                                                       showlegend=False,
                                                       yaxis={"categoryorder": "array",
                                                              "categoryarray": ORDER[::-1]}),
-                use_container_width=True,
+                width="stretch",
             )
 
             st.markdown("#### Feature contributions (SHAP)")
@@ -337,7 +337,7 @@ with tabs[0]:
                        labels={"contribution": "SHAP value → push toward higher class",
                                "feature": "", "color": "Direction"},
                        ).update_layout(height=340),
-                use_container_width=True,
+                width="stretch",
             )
             st.markdown(ml.explain_text(contrib, lab))
             if conf < conf_floor:
@@ -357,7 +357,7 @@ with tabs[0]:
             "Operation_Mode": "Mode", "Network_Quality": "Network",
             "y_pred": "Predicted", "confidence": "Confidence",
             "y_true": "Actual"}).style.format({"Confidence": "{:.1%}"}),
-        use_container_width=True, height=340,
+        width="stretch", height=340,
     )
 
     m1, m2 = st.columns(2)
@@ -377,7 +377,7 @@ with tabs[0]:
                     color_discrete_map=PALETTE,
                     category_orders={"Efficiency": ORDER}).update_layout(
                 height=320, yaxis_tickformat=".0%"),
-            use_container_width=True,
+            width="stretch",
         )
     with m2:
         st.markdown("#### Confidence distribution")
@@ -388,7 +388,7 @@ with tabs[0]:
                          labels={"confidence": "Prediction confidence",
                                  "y_pred": "Predicted class"},
                          ).update_layout(height=320, bargap=0.1),
-            use_container_width=True,
+            width="stretch",
         )
 
 # =========================================================================== #
@@ -414,7 +414,7 @@ with tabs[1]:
                            "Medium %": "{:.1f}", "Low %": "{:.1f}",
                            "True High %": "{:.1f}", "Accuracy": "{:.4f}",
                            "High trend (late−early)": "{:+.1f}"}),
-        use_container_width=True, height=360,
+        width="stretch", height=360,
     )
 
     c1, c2 = st.columns(2)
@@ -428,7 +428,7 @@ with tabs[1]:
                       markers=False)
         fig.update_layout(height=380, showlegend=False,
                           xaxis_title="", yaxis_title="% records predicted High")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with c2:
         st.markdown("#### Mean confidence per machine")
@@ -440,7 +440,7 @@ with tabs[1]:
                    range_x=[conf_m["confidence"].min() - 0.01, 1.0],
                    ).update_layout(height=380, showlegend=False,
                                    yaxis={"dtick": 1}),
-            use_container_width=True,
+            width="stretch",
         )
 
     st.markdown("#### Historical classification pattern — machine × day (share of Low)")
@@ -456,7 +456,7 @@ with tabs[1]:
                   color_continuous_scale=["#5cb85c", "#f0ad4e", "#d9534f"],
                   zmin=0, zmax=1, aspect="auto",
                   x=[str(c) for c in heat.columns]).update_layout(height=420),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.markdown("#### Class mix per selected machine")
@@ -469,7 +469,7 @@ with tabs[1]:
                category_orders={"Efficiency": ORDER},
                ).update_layout(height=340, yaxis_tickformat=".0%",
                                 xaxis={"dtick": 1}),
-        use_container_width=True,
+        width="stretch",
     )
 
 # =========================================================================== #
@@ -512,7 +512,7 @@ with tabs[2]:
                      color_discrete_sequence=px.colors.qualitative.Set2)
         fig.update_layout(height=max(320, top_n * 24), showlegend=True,
                           legend_title_text="")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     if "feature_group" in importance.columns:
         grp_tot = importance.groupby("feature_group")[col].sum()
@@ -593,7 +593,7 @@ with tabs[2]:
                    labels={"contribution": "SHAP value", "feature": "",
                            "color": "Direction"}
                    ).update_layout(height=380, showlegend=False),
-            use_container_width=True,
+            width="stretch",
         )
         st.markdown(ml.explain_text(res2["contributions"], res2["label"], top_n=5))
 
@@ -627,7 +627,7 @@ with tabs[2]:
                                "value": "feature value", "feature": ""},
                        category_orders={"feature": top_feats[::-1]},
                        ).update_traces(marker=dict(size=2.5, opacity=0.45)),
-            use_container_width=True,
+            width="stretch",
         )
         st.caption("Each dot is one event. Colour = feature value (red high). "
                    "Right of zero increases P(%s); left decreases it." % cls_pick)
@@ -653,7 +653,7 @@ with tabs[3]:
     fig.update_traces(texttemplate="%{text:.1%}", textposition="inside")
     fig.update_layout(height=380, yaxis_tickformat=".0%",
                       legend_title_text="")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     m1, m2, m3, m4 = st.columns(4)
     for colp, mode in zip((m1, m2, m3, m4)[:len(ALL_MODES)], ALL_MODES):
@@ -682,7 +682,7 @@ with tabs[3]:
                    labels={grp_method: f"Total {grp_method}", "group": ""}
                    ).update_layout(height=360, showlegend=False,
                                    colorway=px.colors.qualitative.Set2),
-            use_container_width=True,
+            width="stretch",
         )
     with gb:
         st.markdown("##### Predicted class by network quality")
@@ -697,7 +697,7 @@ with tabs[3]:
                    labels={"Network_Quality": ""},
                    ).update_layout(height=360, yaxis_tickformat=".0%",
                                     legend_title_text=""),
-            use_container_width=True,
+            width="stretch",
         )
 
     st.markdown("##### Network degradation vs model confidence")
@@ -709,7 +709,7 @@ with tabs[3]:
                labels={"confidence": "Prediction confidence",
                        "Network_Quality": "6G link quality"},
                ).update_layout(height=380, showlegend=True),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.divider()
@@ -723,7 +723,7 @@ with tabs[3]:
                   labels=dict(x="6G network quality", y="Operation mode",
                               color="% Low"),
                   aspect="auto").update_layout(height=300),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.markdown("#### Hourly operational pattern — mean confidence & Low rate")
@@ -744,7 +744,7 @@ with tabs[3]:
                     range=[0, 1], showgrid=False),
         legend=dict(orientation="h", y=1.12),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.caption("Note: streamlit run with `--server.headless true`. All metrics "
                "recompute from the filtered view — combine the sidebar filters "
